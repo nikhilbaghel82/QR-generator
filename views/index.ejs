@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QR Generator</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">QR STUDIO</div>
+      <h1>Turn Links into <span class="accent">Scannable</span> Art</h1>
+      <p class="subtitle">Paste any URL below and get an instant QR code</p>
+    </header>
+
+    <form action="/generate" method="POST" class="form">
+      <div class="input-group">
+        <input
+          type="text"
+          name="url"
+          placeholder="https://your-link-here.com"
+          value="<%= url || '' %>"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Generate →</button>
+      </div>
+      <% if (error) { %>
+        <p class="error"><%= error %></p>
+      <% } %>
+    </form>
+
+    <% if (qr) { %>
+    <div class="result">
+      <div class="qr-card">
+        <div class="qr-inner">
+          <img src="<%= qr %>" alt="QR Code for <%= url %>" />
+        </div>
+        <p class="qr-url"><%= url %></p>
+      </div>
+      <a href="<%= qr %>" download="qrcode.png" class="download-btn">⬇ Download PNG</a>
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>

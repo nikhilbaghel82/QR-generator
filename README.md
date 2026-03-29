@@ -7,7 +7,7 @@ Generate QR codes instantly from any text or URL.
 
 ## 🌐 Live Demo
 
-👉 https://qr-generator-g3g0.onrender.com/generate
+👉 https://qr-generator-g3g0.onrender.com/
 
 ---
 
